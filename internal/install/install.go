@@ -114,7 +114,7 @@ func Setup(o Options) error {
 	}
 	step("linked %s -> %s", link, o.Binary)
 
-	if _, err := exec.LookPath("systemctl"); err != nil {
+	if !systemdRunning() {
 		step("no systemd here: start the service yourself with %q", o.Binary+" serve")
 		return nil
 	}
@@ -140,6 +140,13 @@ func Setup(o Options) error {
 	step("started voicemaildetector.service; the socket is shared with group %s", o.Asterisk.Group)
 	time.Sleep(500 * time.Millisecond)
 	return nil
+}
+
+// systemdRunning tells whether systemd manages this host, the way sd_booted does: having
+// systemctl installed is not enough, as in many containers.
+func systemdRunning() bool {
+	_, err := os.Stat("/run/systemd/system")
+	return err == nil
 }
 
 func writeConfig(path, key string) error {
