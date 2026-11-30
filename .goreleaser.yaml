@@ -1,0 +1,32 @@
+version: 2
+project_name: voicemaildetector
+
+builds:
+  - main: ./cmd/voicemaildetector
+    binary: voicemaildetector
+    env: [CGO_ENABLED=0]
+    goos: [linux]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags: ["-s -w -X main.version={{ .Version }}"]
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    files: [LICENSE, README.md]
+
+checksum:
+  name_template: checksums.txt
+
+nfpms:
+  - file_name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Arch }}"
+    vendor: Voicemail Detector
+    homepage: https://voicemaildetector.com
+    maintainer: Voicemail Detector <contact@voicemaildetector.com>
+    description: Replaces Asterisk AMD() with the Voicemail Detector API.
+    license: Apache-2.0
+    formats: [deb, rpm]
+    bindir: /usr/bin
+
+changelog:
+  disable: true
