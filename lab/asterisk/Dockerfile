@@ -25,7 +25,7 @@ WORKDIR /usr/src
 RUN set -eux; \
     case "$VERSION" in *-vici) url="http://download.vicidial.com/required-apps/asterisk-$VERSION.tar.gz";; \
       *) url="$SOURCE/releases/asterisk-$VERSION.tar.gz"; curl -fsI "$url" >/dev/null || url="$SOURCE/old-releases/asterisk-$VERSION.tar.gz";; esac; \
-    curl -fsSL "$url" -o asterisk.tgz; mkdir /tmp/src; tar xzf asterisk.tgz -C /tmp/src; rm asterisk.tgz; \
+    for try in 1 2 3 4 5; do curl -fsSL "$url" -o asterisk.tgz && break; sleep 10; done; test -s asterisk.tgz; mkdir /tmp/src; tar xzf asterisk.tgz -C /tmp/src; rm asterisk.tgz; \
     mv "$(dirname "$(find /tmp/src -maxdepth 3 -name configure -printf '%d %p\n' | sort -n | head -1 | cut -d' ' -f2)")" /usr/src/asterisk
 WORKDIR /usr/src/asterisk
 RUN set -eux; \

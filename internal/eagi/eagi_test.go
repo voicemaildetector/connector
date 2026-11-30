@@ -28,7 +28,10 @@ func TestVerdictSetsVariables(t *testing.T) {
 	defer l.Close()
 	headers := make(chan bridge.Header, 1)
 	go func() {
-		c, _ := l.Accept()
+		c, err := l.Accept()
+		if err != nil {
+			return
+		}
 		defer c.Close()
 		var h bridge.Header
 		bridge.ReadLine(bufio.NewReader(c), &h)
@@ -65,7 +68,10 @@ func TestHangupSetsHangupLikeAMD(t *testing.T) {
 	l, _ := net.Listen("unix", sock)
 	defer l.Close()
 	go func() {
-		c, _ := l.Accept()
+		c, err := l.Accept()
+		if err != nil {
+			return
+		}
 		defer c.Close()
 		bufio.NewReader(c).ReadString('\x00')
 	}()
