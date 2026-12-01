@@ -30,7 +30,8 @@ enum Encoding {
 message Config {
   // Required for raw audio and for streams; a WAV file sent to Detect carries its own.
   Encoding encoding = 1;
-  // 8000 for now; 0 means 8000.
+  // Hz: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100 or 48000; 0 means 8000. Raw audio
+  // and streams only: a WAV file sent to Detect carries its own.
   uint32 sample_rate = 2;
   // Most audio heard before the first verdict, 1000 to 30000; 0 means 6000.
   uint32 decision_timeout_ms = 3;

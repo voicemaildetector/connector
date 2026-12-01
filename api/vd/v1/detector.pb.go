@@ -184,7 +184,8 @@ type Config struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required for raw audio and for streams; a WAV file sent to Detect carries its own.
 	Encoding Encoding `protobuf:"varint,1,opt,name=encoding,proto3,enum=vd.v1.Encoding" json:"encoding,omitempty"`
-	// 8000 for now; 0 means 8000.
+	// Hz: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100 or 48000; 0 means 8000. Raw audio
+	// and streams only: a WAV file sent to Detect carries its own.
 	SampleRate uint32 `protobuf:"varint,2,opt,name=sample_rate,json=sampleRate,proto3" json:"sample_rate,omitempty"`
 	// Most audio heard before the first verdict, 1000 to 30000; 0 means 6000.
 	DecisionTimeoutMs uint32 `protobuf:"varint,3,opt,name=decision_timeout_ms,json=decisionTimeoutMs,proto3" json:"decision_timeout_ms,omitempty"`
