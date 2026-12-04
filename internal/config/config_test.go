@@ -27,7 +27,7 @@ func TestMissingFileUsesDefaults(t *testing.T) {
 }
 
 func TestRejectsUnknownAndBadValues(t *testing.T) {
-	for _, body := range []string{"colour = blue\n", "on_error = maybe\n", "decision_timeout_ms = 50\n", "connections = many\n"} {
+	for _, body := range []string{"colour = blue\n", "on_error = maybe\n", "decision_timeout_ms = 50\n", "decision_timeout_ms = 2000\n", "connections = many\n"} {
 		path := filepath.Join(t.TempDir(), "config")
 		os.WriteFile(path, []byte(body), 0o600)
 		if _, err := Load(path); err == nil {

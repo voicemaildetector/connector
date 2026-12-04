@@ -120,11 +120,12 @@ func detect(s *agi.Session, o Options, decision int) (bridge.Result, bool) {
 }
 
 // DecisionTimeoutMs reads the AMD() parameters given to the helper: the fourth one,
-// totalAnalysisTime, is the longest the call may wait, as it was with AMD().
+// totalAnalysisTime, is the longest the call may wait, as it was with AMD(). The API takes no
+// less than 3000 ms, so a shorter one waits 3000.
 func DecisionTimeoutMs(args []string) int {
 	if len(args) >= 4 {
 		if ms, err := strconv.Atoi(args[3]); err == nil && ms >= 1000 && ms <= 30000 {
-			return ms
+			return max(ms, 3000)
 		}
 	}
 	return DefaultDecisionTimeoutMs

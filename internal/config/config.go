@@ -100,8 +100,8 @@ func (c Config) Validate() error {
 	default:
 		return fmt.Errorf("on_error must be NOTSURE, HUMAN or MACHINE, not %q", c.OnError)
 	}
-	if c.DecisionTimeoutMs < 1000 || c.DecisionTimeoutMs > 30000 {
-		return errors.New("decision_timeout_ms must be between 1000 and 30000")
+	if c.DecisionTimeoutMs < 3000 || c.DecisionTimeoutMs > 30000 {
+		return errors.New("decision_timeout_ms must be between 3000 and 30000")
 	}
 	if c.Connections < 1 || c.Connections > 64 {
 		return errors.New("connections must be between 1 and 64")

@@ -87,7 +87,7 @@ func TestHangupSetsHangupLikeAMD(t *testing.T) {
 }
 
 func TestDecisionTimeoutFromAMDParameters(t *testing.T) {
-	cases := map[string]int{"": 5000, "2000,2000,1000,5000,120,50,4,256": 5000, "1,2,3,7000": 7000, "1,2,3,99999": 5000, "1,2,3,x": 5000}
+	cases := map[string]int{"": 5000, "2000,2000,1000,5000,120,50,4,256": 5000, "1,2,3,7000": 7000, "1,2,3,2500": 3000, "1,2,3,99999": 5000, "1,2,3,x": 5000}
 	for args, want := range cases {
 		var list []string
 		if args != "" {

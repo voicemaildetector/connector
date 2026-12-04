@@ -42,7 +42,7 @@ Both show the change before making it, keep a copy of the previous file and relo
 | `AMDSTATUS`, `AMDCAUSE` | The same, where `AMD()` puts them |
 
 The call waits at most the fourth `AMD()` parameter, `totalAnalysisTime` (5000 ms above), as it
-did with `AMD()`. With no parameters it waits at most 5 seconds.
+did with `AMD()`, but never less than 3 seconds. With no parameters it waits at most 5 seconds.
 
 ### When there is no verdict
 
@@ -101,7 +101,7 @@ environment variables override it.
 |---|---|---|
 | `key` | | API key, `vd_…` |
 | `on_error` | `NOTSURE` | Status when there is no verdict: `NOTSURE`, `HUMAN` or `MACHINE` |
-| `decision_timeout_ms` | `5000` | Longest wait when the dialplan gives no `AMD()` parameters |
+| `decision_timeout_ms` | `5000` | Longest wait when the dialplan gives no `AMD()` parameters, 3000 to 30000 |
 | `api` | `api.voicemaildetector.com:443` | |
 | `connections` | `2` | Connections to the API that calls are spread over |
 | `socket` | `/run/voicemaildetector/agi.sock` | |
